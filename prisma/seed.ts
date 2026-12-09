@@ -38,7 +38,7 @@ export async function upsertSmartphoneFromSeed(
   const eolDate = new Date(releaseDate);
   eolDate.setFullYear(eolDate.getFullYear() + p.secYears);
 
-  const phone = await httpUpsert(prisma.smartphone, {
+  const phone: { id: string } = await httpUpsert(prisma.smartphone, {
     where: { slug: p.slug },
     update: {
       currentPriceGbp: p.streetGbp,
