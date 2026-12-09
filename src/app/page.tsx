@@ -4,6 +4,7 @@ import { calculateSmartphoneScore } from "@/lib/scoring/engine";
 import { FULL_PHONE_INCLUDE, toScoringInput } from "@/lib/scoring/mapper";
 import { HomeExplorer, PhoneCardItem } from "@/components/home/HomeExplorer";
 
+export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const phones = await prisma.smartphone.findMany({
     include: FULL_PHONE_INCLUDE,
