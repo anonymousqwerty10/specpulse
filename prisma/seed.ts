@@ -224,12 +224,12 @@ for (const row of camRows) {
 
   await prisma.retailPrice.deleteMany({ where: { smartphoneId: phone.id } });
   for (const row of [
-  { smartphoneId: phone.id, currency: "GBP", amount: p.launchGbp, condition: "LAUNCH_MSRP" as const, storageGb: p.storageGb, dataStatus: "MANUFACTURER_REPORTED" as const, recordedAt: releaseDate },
-  { smartphoneId: phone.id, currency: "GBP", amount: p.streetGbp, condition: "RETAIL_NEW" as const, storageGb: p.storageGb, dataStatus: "DEMO_DATA" as const, recordedAt: new Date() },
-  { smartphoneId: phone.id, currency: "GBP", amount: Math.round(p.streetGbp * 0.78), condition: "REFURBISHED" as const, storageGb: p.storageGb, dataStatus: "DEMO_DATA" as const, recordedAt: new Date() },
-]) {
-  await prisma.retailPrice.create({ data: row });
-}
+    { smartphoneId: phone.id, currency: "GBP" as const, amount: p.launchGbp, condition: "LAUNCH_MSRP" as const, storageGb: p.storageGb, dataStatus: "MANUFACTURER_REPORTED" as const, recordedAt: releaseDate },
+    { smartphoneId: phone.id, currency: "GBP" as const, amount: p.streetGbp, condition: "RETAIL_NEW" as const, storageGb: p.storageGb, dataStatus: "DEMO_DATA" as const, recordedAt: new Date() },
+    { smartphoneId: phone.id, currency: "GBP" as const, amount: Math.round(p.streetGbp * 0.78), condition: "REFURBISHED" as const, storageGb: p.storageGb, dataStatus: "DEMO_DATA" as const, recordedAt: new Date() },
+  ]) {
+    await prisma.retailPrice.create({ data: row });
+  }
 
   await prisma.sourceAttribution.deleteMany({ where: { smartphoneId: phone.id } });
   for (const row of [
