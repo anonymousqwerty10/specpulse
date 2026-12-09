@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/admin/phones/route": "/api/admin/phones",
+  "/api/compare/route": "/api/compare",
+  "/api/finder/route": "/api/finder",
+  "/api/phones/route": "/api/phones",
+  "/api/rankings/route": "/api/rankings",
+  "/compare/[...slugs]/page": "/compare/[...slugs]",
+  "/favicon.ico/route": "/favicon.ico",
+  "/finder/page": "/finder",
+  "/page": "/",
+  "/phones/[slug]/page": "/phones/[slug]",
+  "/rankings/[category]/page": "/rankings/[category]"
+}

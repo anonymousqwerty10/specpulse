@@ -1,28 +1,25 @@
-import { PrismaNeonHttp } from "@prisma/adapter-neon";
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+export function getDb() {
+  const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL!,
+    maxUses: 1,
+  });
 
-function getPrismaClient(): PrismaClient {
-  if (!globalForPrisma.prisma) {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) {
-      throw new Error("DATABASE_URL is missing from Cloudflare Worker runtime secrets.");
-    }
-    const adapter = new PrismaNeonHttp(connectionString, {});
-    globalForPrisma.prisma = new (PrismaClient as any)({
-      adapter,
-      log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
-    }) as PrismaClient;
-  }
-  return globalForPrisma.prisma;
+  return new PrismaClient({ adapter });
 }
 
-export const prisma = new Proxy({} as PrismaClient, {
+const clientProxy = new Proxy({} as PrismaClient, {
   get(_target, prop) {
-    const client = getPrismaClient();
-    const value = (client as any)[prop];
+    if (prop === "then") return undefined;
+    const client = getDb();
+    const value = Reflect.get(client, prop, client);
     return typeof value === "function" ? value.bind(client) : value;
   },
 });
+
+export const db = clientProxy;
+export const prisma = clientProxy;
+export default clientProxy;
 

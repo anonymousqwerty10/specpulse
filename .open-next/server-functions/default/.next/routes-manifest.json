@@ -1,0 +1,130 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/compare/[...slugs]",
+      "regex": "^/compare/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslugs": "nxtPslugs"
+      },
+      "namedRegex": "^/compare/(?<nxtPslugs>.+?)(?:/)?$"
+    },
+    {
+      "page": "/phones/[slug]",
+      "regex": "^/phones/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/phones/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/rankings/[category]",
+      "regex": "^/rankings/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcategory": "nxtPcategory"
+      },
+      "namedRegex": "^/rankings/(?<nxtPcategory>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/admin/phones",
+      "regex": "^/api/admin/phones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/phones(?:/)?$"
+    },
+    {
+      "page": "/api/compare",
+      "regex": "^/api/compare(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/compare(?:/)?$"
+    },
+    {
+      "page": "/api/finder",
+      "regex": "^/api/finder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/finder(?:/)?$"
+    },
+    {
+      "page": "/api/phones",
+      "regex": "^/api/phones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/phones(?:/)?$"
+    },
+    {
+      "page": "/api/rankings",
+      "regex": "^/api/rankings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/rankings(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/finder",
+      "regex": "^/finder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/finder(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
